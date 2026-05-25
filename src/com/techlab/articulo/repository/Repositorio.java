@@ -46,16 +46,38 @@ public class Repositorio<T extends Identificable> {
 
     // TODO:
     // Implementar método agregar.
+	public void agregar(T objeto) {
+        if (objeto != null) {
+            lista.add(objeto);
+        }
+    }
 
     // TODO:
     // Implementar método listar.
+	public List<T> listar() {
+        return new ArrayList<>(lista);
+    }
 
     // TODO:
     // Implementar método buscarPorCodigo.
+	public T buscarPorCodigo(int codigo) {
+        for (T elemento : lista) {
+            if (elemento.getCodigo() == codigo) {
+                return elemento;
+            }
+        }
+        return null;
+    }
 
     // TODO:
     // Implementar método eliminar.
+	public void eliminar(T objeto) {
+        lista.remove(objeto);
+    }
 
     // TODO:
     // Implementar método estaVacio.
+	public boolean estaVacio() {
+        return lista.isEmpty();
+    }
 }
