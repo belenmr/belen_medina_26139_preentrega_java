@@ -51,9 +51,43 @@ public abstract class Articulo implements Calculable, Identificable {
 
     // TODO:
     // Crear constructor completo.
+	public Articulo(int codigo, String nombre, double precio, Categoria categoria) {
+        this.codigo = codigo;
+        this.nombre = nombre;
+        this.precio = precio;
+        this.categoria = categoria;
+    }
 
     // TODO:
     // Crear getters y setters.
+	@Override
+    public int getCodigo() {
+        return this.codigo;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public double getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(double precio) {
+        this.precio = precio;
+    }
+
+    public Categoria getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
+    }
 
     public abstract String getTipoArticulo();
 
@@ -63,6 +97,6 @@ public abstract class Articulo implements Calculable, Identificable {
         // Mostrar todos los datos comunes del artículo.
         // Sugerencia:
         // incluir también tipo y precio final.
-        return "";
+        return String.format("[ID: %d] %s - %s | Cat: %s | Precio Base: $%.2f | Precio Final: $%.2f", codigo, getTipoArticulo(), nombre, categoria.getNombre(), precio, calcularPrecioFinal());
     }
 }

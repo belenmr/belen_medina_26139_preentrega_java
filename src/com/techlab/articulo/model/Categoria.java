@@ -34,19 +34,37 @@ public class Categoria implements Identificable {
 
     // TODO:
     // Crear constructor.
+	public Categoria(int codigo, String nombre, String descripcion) {
+        this.codigo = codigo;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+    }
 
     @Override
     public int getCodigo() {
-        // TODO:
-        return 0;
+        return this.codigo;
     }
 
     // TODO:
     // Crear getters y setters restantes.
+	public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
 
     @Override
     public String toString() {
-        // TODO:
-        return "";
+        return String.format("[ID: %d] Categoria: %s | Desc: %s", codigo, nombre, descripcion);
     }
 }
