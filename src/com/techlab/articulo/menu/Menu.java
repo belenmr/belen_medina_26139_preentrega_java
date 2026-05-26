@@ -45,4 +45,32 @@ public abstract class Menu {
 
     // TODO:
     // Agregar métodos auxiliares de lectura segura si querés reutilizar lógica.
+	protected int leerEntero(String mensaje) {
+        while (true) {
+            System.out.print(mensaje);
+            try {
+                int valor = Integer.parseInt(scanner.nextLine().trim());
+                return valor;
+            } catch (NumberFormatException e) {
+                System.out.println("Error: Por favor, ingrese un número entero válido.");
+            }
+        }
+    }
+
+    protected double leerDouble(String mensaje) {
+        while (true) {
+            System.out.print(mensaje);
+            try {
+                double valor = Double.parseDouble(scanner.nextLine().trim());
+                return valor;
+            } catch (NumberFormatException e) {
+                System.out.println("Error: Por favor, ingrese un número decimal válido.");
+            }
+        }
+    }
+
+    protected String leerTexto(String mensaje) {
+        System.out.print(mensaje);
+        return scanner.nextLine().trim();
+    }
 }

@@ -70,6 +70,9 @@ import java.util.Scanner;
 // Importamos los menús que luego deberán completarse.
 import com.techlab.articulo.menu.MenuArticulos;
 import com.techlab.articulo.menu.MenuCategorias;
+import com.techlab.articulo.model.Articulo;
+import com.techlab.articulo.model.Categoria;
+import com.techlab.articulo.repository.Repositorio;
 
 public class App {
 
@@ -105,12 +108,40 @@ public class App {
 
         // TODO:
         // Crear aquí los repositorios genéricos.
+		Repositorio<Articulo> repoArticulos = new Repositorio<>();
+        Repositorio<Categoria> repoCategorias = new Repositorio<>();
 
         // TODO:
         // Crear aquí los menús y pasarles lo que necesiten por constructor.
+		MenuArticulos menuArticulos = new MenuArticulos(scanner, repoArticulos, repoCategorias);
+        MenuCategorias menuCategorias = new MenuCategorias(scanner, repoCategorias, repoArticulos);
 
         // TODO:
         // Implementar el menú principal de la aplicación.
+		int opcion = -1;
+        do {
+            System.out.println("\n========================================");
+            System.out.println("      SISTEMA DE GESTIÓN DE TIENDA      ");
+            System.out.println("========================================");
+            System.out.println("1 - Gestionar Artículos");
+            System.out.println("2 - Gestionar Categorías");
+            System.out.println("0 - Salir de la aplicación");
+            System.out.println("========================================");
+            
+            // Lectura segura elemental
+            System.out.print("Seleccione un menú: ");
+            try {
+                opcion = Integer.parseInt(scanner.nextLine().trim());
+                switch (opcion) {
+                    case 1 -> menuArticulos.ejecutar();
+                    case 2 -> menuCategorias.ejecutar();
+                    case 0 -> System.out.println("¡Gracias por utilizar el sistema!");
+                    default -> System.out.println("Opción incorrecta. Intente de nuevo.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Error: Ingrese un número entero.");
+            }
+        } while (opcion != 0);
 
         scanner.close();
     }
